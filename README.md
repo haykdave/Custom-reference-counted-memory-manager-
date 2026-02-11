@@ -1,5 +1,3 @@
-# NullPointerExceptions
-
 ## Building and running the project
 To compile all libraries and produce an object file called refmem.o run:
 ```bash
