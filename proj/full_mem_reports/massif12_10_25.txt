@@ -1,0 +1,820 @@
+--------------------------------------------------------------------------------
+Command:            ./webstore_main
+Massif arguments:   --massif-out-file=massif12_10_25.out
+ms_print arguments: massif12_10_25.out
+--------------------------------------------------------------------------------
+
+
+    KB
+104.3^                                                                     #  
+     |                                                                @::@:#::
+     |                                                          @: @: @::@:#::
+     |                                                   @:@::::@::@::@::@:#::
+     |                                              @:@::@:@: ::@::@::@::@:#::
+     |                                        ::::::@:@: @:@: ::@::@::@::@:#::
+     |                                      @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |                              @:::::::@:: :: :@:@: @:@: ::@::@::@::@:#::
+     |                           :::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |                        :@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |                   @@::::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |                 ::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |             ::::::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |           :::: :::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |         :::::: :::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |      ::::::::: :::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |     :: ::::::: :::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     |  ::::: ::::::: :::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     | :: ::: ::::::: :::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+     | :: ::: ::::::: :::@@: ::@::::@::: :: @:: :: :@:@: @:@: ::@::@::@::@:#::
+   0 +----------------------------------------------------------------------->Mi
+     0                                                                   244.2
+
+Number of snapshots: 70
+ Detailed snapshots: [16, 17, 21, 26, 32, 38, 40, 42, 44, 48, 52, 56, 61, 66 (peak)]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1      5,615,766           13,272           12,159         1,113            0
+  2      9,275,466           17,440           15,879         1,561            0
+  3     14,769,123           20,960           19,343         1,617            0
+  4     18,560,283           23,680           21,839         1,841            0
+  5     24,297,561           28,392           26,080         2,312            0
+  6     29,349,247           31,296           28,943         2,353            0
+  7     34,209,044           33,984           31,415         2,569            0
+  8     38,599,749           35,544           33,155         2,389            0
+  9     41,398,583           39,432           36,128         3,304            0
+ 10     45,479,206           40,648           37,532         3,116            0
+ 11     48,546,404           43,720           40,095         3,625            0
+ 12     52,099,660           44,176           40,927         3,249            0
+ 13     57,813,992           48,072           44,064         4,008            0
+ 14     61,086,841           48,376           44,799         3,577            0
+ 15     66,427,313           50,528           46,763         3,765            0
+ 16     69,678,127           54,624           50,031         4,593            0
+91.59% (50,031B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->72.17% (39,424B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->70.53% (38,528B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->70.53% (38,528B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->70.53% (38,528B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->01.64% (896B) in 2 places, all below massif's threshold (1.00%)
+|   
+->09.37% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->09.37% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->07.50% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->07.50% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->07.50% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->07.50% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->07.50% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->07.50% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.87% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.87% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.87% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.87% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.87% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.87% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.36% (2,928B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.52% (1,376B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.52% (1,376B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.52% (1,376B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.52% (1,376B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.52% (1,376B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.52% (1,376B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.52% (1,376B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.52% (1,376B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.52% (1,376B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.52% (1,376B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.32% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.52% (1,376B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.52% (1,376B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.52% (1,376B) 0x1093FD: main (webstore_main.c:52)
+|     
+->02.17% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 17     74,630,694           56,800           52,015         4,785            0
+91.58% (52,015B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->72.56% (41,216B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->70.99% (40,320B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->70.99% (40,320B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->70.99% (40,320B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->01.58% (896B) in 2 places, all below massif's threshold (1.00%)
+|   
+->09.01% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->09.01% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->07.21% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->07.21% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->07.21% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->07.21% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->07.21% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->07.21% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.80% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.80% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.80% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.80% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.80% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.80% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.38% (3,056B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.54% (1,440B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.54% (1,440B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.54% (1,440B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.54% (1,440B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.54% (1,440B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.54% (1,440B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.54% (1,440B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.54% (1,440B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.54% (1,440B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.54% (1,440B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.31% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.54% (1,440B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.54% (1,440B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.54% (1,440B) 0x1093FD: main (webstore_main.c:52)
+|     
+->02.08% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 18     77,813,910           54,872           50,854         4,018            0
+ 19     82,301,462           56,680           52,455         4,225            0
+ 20     85,858,935           60,816           55,759         5,057            0
+ 21     90,624,255           63,328           57,967         5,361            0
+91.53% (57,967B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->73.57% (46,592B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->72.16% (45,696B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->72.16% (45,696B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->72.16% (45,696B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->01.41% (896B) in 2 places, all below massif's threshold (1.00%)
+|   
+->08.08% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->08.08% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->06.47% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->06.47% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->06.47% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->06.47% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->06.47% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->06.47% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.62% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.62% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.62% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.62% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.62% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.62% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.43% (3,440B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.58% (1,632B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.58% (1,632B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.58% (1,632B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.58% (1,632B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.58% (1,632B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.58% (1,632B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.58% (1,632B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.58% (1,632B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.58% (1,632B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.58% (1,632B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.28% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.58% (1,632B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.58% (1,632B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.58% (1,632B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.87% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 22     93,006,673           60,928           56,337         4,591            0
+ 23     98,389,725           65,480           59,935         5,545            0
+ 24    101,961,626           64,496           59,663         4,833            0
+ 25    105,845,671           67,432           61,788         5,644            0
+ 26    108,418,854           69,856           63,919         5,937            0
+91.50% (63,919B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->74.39% (51,968B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->73.11% (51,072B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->73.11% (51,072B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->73.11% (51,072B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->01.28% (896B) in 2 places, all below massif's threshold (1.00%)
+|   
+->07.33% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->07.33% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->05.86% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->05.86% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->05.86% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->05.86% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->05.86% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->05.86% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.47% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.47% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.47% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.47% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.47% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.47% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.47% (3,824B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.61% (1,824B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.61% (1,824B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.61% (1,824B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.61% (1,824B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.61% (1,824B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.61% (1,824B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.61% (1,824B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.61% (1,824B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.61% (1,824B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.61% (1,824B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.25% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.61% (1,824B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.61% (1,824B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.61% (1,824B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.69% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 27    112,144,042           69,608           63,772         5,836            0
+ 28    115,656,451           70,424           64,831         5,593            0
+ 29    120,215,802           69,608           64,547         5,061            0
+ 30    125,774,170           71,392           66,126         5,266            0
+ 31    130,800,545           73,600           68,015         5,585            0
+ 32    135,147,077           78,560           71,855         6,705            0
+91.47% (71,855B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->75.27% (59,136B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->74.13% (58,240B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->74.13% (58,240B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->74.13% (58,240B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->01.14% (896B) in 2 places, all below massif's threshold (1.00%)
+|   
+->06.52% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->06.52% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->05.21% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->05.21% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->05.21% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->05.21% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->05.21% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->05.21% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.30% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.30% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.30% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.30% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.30% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.30% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.52% (4,336B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.65% (2,080B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.65% (2,080B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.65% (2,080B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.65% (2,080B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.65% (2,080B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.65% (2,080B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.65% (2,080B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.65% (2,080B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.65% (2,080B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.65% (2,080B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.22% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.65% (2,080B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.65% (2,080B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.65% (2,080B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.51% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 33    141,106,773           74,896           69,554         5,342            0
+ 34    145,685,815           80,712           73,823         6,889            0
+ 35    151,428,176           80,536           74,239         6,297            0
+ 36    154,644,204           82,664           75,676         6,988            0
+ 37    160,733,687           81,656           75,519         6,137            0
+ 38    165,559,005           87,264           79,791         7,473            0
+91.44% (79,791B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->75.98% (66,304B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->74.95% (65,408B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->74.95% (65,408B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->74.95% (65,408B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->01.03% (896B) in 2 places, all below massif's threshold (1.00%)
+|   
+->05.87% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.87% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->04.69% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->04.69% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->04.69% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->04.69% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->04.69% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->04.69% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.17% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.17% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.17% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.17% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.17% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.17% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.56% (4,848B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.68% (2,336B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.68% (2,336B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.68% (2,336B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.68% (2,336B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.68% (2,336B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.68% (2,336B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.68% (2,336B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.68% (2,336B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.68% (2,336B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.68% (2,336B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.20% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.68% (2,336B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.68% (2,336B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.68% (2,336B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.36% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 39    168,719,993           87,240           79,775         7,465            0
+ 40    173,770,369           89,440           81,775         7,665            0
+91.43% (81,775B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->76.14% (68,096B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->75.13% (67,200B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->75.13% (67,200B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->75.13% (67,200B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->01.00% (896B) in 2 places, all below massif's threshold (1.00%)
+|   
+->05.72% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.72% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->04.58% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->04.58% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->04.58% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->04.58% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->04.58% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->04.58% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.14% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.14% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.14% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.14% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.14% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.14% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.56% (4,976B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.68% (2,400B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.68% (2,400B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.68% (2,400B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.68% (2,400B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.68% (2,400B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.68% (2,400B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.68% (2,400B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.68% (2,400B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.68% (2,400B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.68% (2,400B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.20% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.68% (2,400B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.68% (2,400B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.68% (2,400B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.32% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 41    177,058,153           89,416           81,759         7,657            0
+ 42    182,234,544           91,616           83,759         7,857            0
+91.42% (83,759B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->76.28% (69,888B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->75.31% (68,992B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->75.31% (68,992B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->75.31% (68,992B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->00.98% (896B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.59% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.59% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->04.47% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->04.47% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->04.47% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->04.47% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->04.47% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->04.47% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.12% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.12% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.12% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.12% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.12% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.12% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->05.57% (5,104B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.69% (2,464B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.69% (2,464B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.69% (2,464B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.69% (2,464B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.69% (2,464B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.69% (2,464B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.69% (2,464B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.69% (2,464B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.69% (2,464B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.69% (2,464B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.19% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.69% (2,464B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.69% (2,464B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.69% (2,464B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.29% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 43    185,650,562           91,592           83,743         7,849            0
+ 44    190,953,696           93,792           85,743         8,049            0
+91.42% (85,743B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->76.42% (71,680B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->75.47% (70,784B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->75.47% (70,784B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->75.47% (70,784B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->00.96% (896B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.58% (5,232B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.70% (2,528B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.70% (2,528B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.70% (2,528B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.70% (2,528B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.70% (2,528B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.70% (2,528B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.70% (2,528B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.70% (2,528B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.70% (2,528B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.70% (2,528B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.19% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.46% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.46% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->04.37% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->04.37% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->04.37% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->04.37% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->04.37% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->04.37% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.09% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.09% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.09% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.09% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.09% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.09% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->02.70% (2,528B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.70% (2,528B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.70% (2,528B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.26% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 45    194,501,495           93,768           85,727         8,041            0
+ 46    199,192,198           91,536           84,611         6,925            0
+ 47    203,041,576           92,128           85,163         6,965            0
+ 48    209,180,583           98,144           89,711         8,433            0
+91.41% (89,711B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->76.69% (75,264B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->75.77% (74,368B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->75.77% (74,368B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->75.77% (74,368B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->00.91% (896B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.59% (5,488B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.71% (2,656B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.71% (2,656B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.71% (2,656B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.71% (2,656B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.71% (2,656B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.71% (2,656B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.71% (2,656B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.71% (2,656B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.71% (2,656B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.71% (2,656B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.18% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.22% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.22% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->04.17% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->04.17% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->04.17% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->04.17% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->04.17% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->04.17% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.04% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.04% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.04% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.04% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.04% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.04% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->02.71% (2,656B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.71% (2,656B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.71% (2,656B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.21% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 49    212,363,370           98,120           89,695         8,425            0
+ 50    214,751,277           93,896           86,880         7,016            0
+ 51    217,142,532           93,136           86,573         6,563            0
+ 52    218,694,225          100,320           91,695         8,625            0
+91.40% (91,695B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->76.81% (77,056B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->75.92% (76,160B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->75.92% (76,160B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->75.92% (76,160B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->00.89% (896B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.60% (5,616B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.71% (2,720B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.71% (2,720B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.71% (2,720B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.71% (2,720B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.71% (2,720B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.71% (2,720B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.71% (2,720B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.71% (2,720B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.71% (2,720B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.71% (2,720B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.18% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.10% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.10% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->04.08% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->04.08% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->04.08% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->04.08% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->04.08% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->04.08% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.02% (1,024B) 0x48EBF8F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:745)
+|     ->01.02% (1,024B) 0x48E2DCF: putchar (putchar.c:28)
+|       ->01.02% (1,024B) 0x10C46F: print (utils.c:135)
+|         ->01.02% (1,024B) 0x10C130: ask_question (utils.c:25)
+|           ->01.02% (1,024B) 0x10C443: ask_question_char (utils.c:129)
+|             ->01.02% (1,024B) 0x109351: main (webstore_main.c:17)
+|               
+->02.71% (2,720B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.71% (2,720B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.71% (2,720B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.18% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 53    221,334,766          100,296           91,679         8,617            0
+ 54    223,718,757           99,576           91,200         8,376            0
+ 55    226,101,309           96,008           88,966         7,042            0
+ 56    228,482,036          102,496           93,679         8,817            0
+91.40% (93,679B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->76.93% (78,848B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->76.05% (77,952B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->76.05% (77,952B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->76.05% (77,952B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->00.87% (896B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.60% (5,744B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.72% (2,784B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.72% (2,784B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.72% (2,784B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.72% (2,784B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.72% (2,784B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.72% (2,784B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.72% (2,784B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.72% (2,784B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.72% (2,784B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.72% (2,784B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.17% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.00% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.00% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->04.00% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->04.00% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->04.00% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->04.00% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->04.00% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->04.00% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->01.00% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+|   
+->02.72% (2,784B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.72% (2,784B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.72% (2,784B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.15% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 57    230,866,029          102,232           93,503         8,729            0
+ 58    233,293,016          102,472           93,663         8,809            0
+ 59    235,675,497           98,552           91,174         7,378            0
+ 60    238,059,780          103,256           94,719         8,537            0
+ 61    238,547,966          104,672           95,663         9,009            0
+91.39% (95,663B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->77.04% (80,640B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->76.18% (79,744B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->76.18% (79,744B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->76.18% (79,744B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->00.86% (896B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.61% (5,872B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.72% (2,848B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.72% (2,848B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.72% (2,848B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.72% (2,848B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.72% (2,848B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.72% (2,848B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.72% (2,848B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.72% (2,848B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.72% (2,848B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.72% (2,848B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.17% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->04.89% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->04.89% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->03.91% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->03.91% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->03.91% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->03.91% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->03.91% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->03.91% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->00.98% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+|   
+->02.72% (2,848B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.72% (2,848B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.72% (2,848B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.13% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 62    240,931,250          103,664           94,991         8,673            0
+ 63    243,527,290          104,648           95,647         9,001            0
+ 64    245,909,926          100,632           93,094         7,538            0
+ 65    248,292,503          104,088           95,807         8,281            0
+ 66    248,896,141          106,848           97,647         9,201            0
+91.39% (97,647B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->77.15% (82,432B) 0x10A17E: ioopm_hash_table_create (hash_table.c:43)
+| ->76.31% (81,536B) 0x10CEAE: ioopm_create_cart (cart.c:24)
+| | ->76.31% (81,536B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |   ->76.31% (81,536B) 0x1093FD: main (webstore_main.c:52)
+| |     
+| ->00.84% (896B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.62% (6,000B) 0x10AEE9: ioopm_link_create (linked_list.c:9)
+| ->02.73% (2,912B) 0x10B08F: ioopm_linked_list_append (linked_list.c:66)
+| | ->02.73% (2,912B) 0x10D624: ioopm_get_cart_ids (cart.c:199)
+| | | ->02.73% (2,912B) 0x109BEA: list_carts (webstore_ui.c:204)
+| | |   ->02.73% (2,912B) 0x109C92: select_cart (webstore_ui.c:216)
+| | |     ->02.73% (2,912B) 0x109D1F: ioopm_ui_remove_cart (webstore_ui.c:229)
+| | |     | ->02.73% (2,912B) 0x10940B: main (webstore_main.c:55)
+| | |     |   
+| | |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.73% (2,912B) 0x10B0EC: ioopm_linked_list_prepend (linked_list.c:74)
+| | ->02.73% (2,912B) 0x10CEF8: ioopm_create_cart (cart.c:30)
+| |   ->02.73% (2,912B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+| |     ->02.73% (2,912B) 0x1093FD: main (webstore_main.c:52)
+| |       
+| ->00.16% (176B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->04.79% (5,120B) 0x48DE1B4: _IO_file_doallocate (filedoalloc.c:101)
+| ->04.79% (5,120B) 0x48EE523: _IO_doallocbuf (genops.c:347)
+|   ->03.83% (4,096B) 0x48EB883: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:486)
+|   | ->03.83% (4,096B) 0x48EE5D1: _IO_default_uflow (genops.c:362)
+|   |   ->03.83% (4,096B) 0x10C33F: read_string (utils.c:88)
+|   |     ->03.83% (4,096B) 0x10C141: ask_question (utils.c:26)
+|   |       ->03.83% (4,096B) 0x10C443: ask_question_char (utils.c:129)
+|   |         ->03.83% (4,096B) 0x109351: main (webstore_main.c:17)
+|   |           
+|   ->00.96% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+|   
+->02.73% (2,912B) 0x10CE87: ioopm_create_cart (cart.c:23)
+| ->02.73% (2,912B) 0x109B76: ioopm_ui_create_cart (webstore_ui.c:190)
+|   ->02.73% (2,912B) 0x1093FD: main (webstore_main.c:52)
+|     
+->01.11% (1,183B) in 10 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 67    251,280,387          104,952           96,383         8,569            0
+ 68    253,662,871          106,512           97,423         9,089            0
+ 69    256,062,116          102,736           95,043         7,693            0
